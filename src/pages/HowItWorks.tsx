@@ -95,7 +95,7 @@ const HowItWorks = () => {
             How reflecting works
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
-            You describe your experience in a safe text box. No one else will ever see what you write — your words are analyzed privately and never stored. You can also tell us where it happened, how it felt, and whether you doubted yourself. All of this is optional.
+            You describe your experience in a safe text box. Your words are not saved in this app's database. They are sent to a third-party AI service for analysis. You can also tell us where it happened, how it felt, and whether you doubted yourself. All of this is optional.
           </p>
 
           {/* Stylized mockup */}
@@ -124,7 +124,7 @@ const HowItWorks = () => {
           </div>
 
           <p className="text-sm text-muted-foreground/70 leading-relaxed max-w-md mx-auto">
-            Your written words are used to understand the patterns, then immediately discarded. We never store what you type.
+            Your written words are sent to a third-party AI service to identify patterns. This app's database stores a placeholder in their place.
           </p>
         </div>
       </section>
@@ -176,7 +176,7 @@ const HowItWorks = () => {
             You're not alone
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
-            After your reflection, you'll see stories from others who experienced similar patterns. Some are based on commonly reported experiences from research. Others are shared anonymously by people who used this tool.
+            After your reflection, you'll see stories from others who experienced similar patterns. Some are illustrative examples written for this prototype. Others are generated from reflections that people chose to contribute.
           </p>
 
           <div className="space-y-3 max-w-lg mx-auto text-left">

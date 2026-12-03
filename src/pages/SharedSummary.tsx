@@ -24,7 +24,7 @@ const SharedSummary = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "Shared Reflection — Was I Too Sensitive?";
+    document.title = "Shared Reflection — Name It";
     const fetch = async () => {
       if (!id) { setLoading(false); return; }
       const { data: rows, error } = await supabase.rpc("get_shared_summary" as any, { summary_id: id } as any);

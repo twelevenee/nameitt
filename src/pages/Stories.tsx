@@ -8,7 +8,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { ArrowLeft, Heart, PenLine, Flag, BookOpen, ExternalLink, BarChart3 } from "lucide-react";
+import { ArrowLeft, Heart, PenLine, Flag, ExternalLink, BarChart3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { getPatternByKey } from "@/lib/patterns";
@@ -16,7 +16,6 @@ import { PATTERN_ICONS } from "@/lib/patternIcons";
 import { formatDistanceToNow } from "date-fns";
 import { getRandomAffirmation } from "@/lib/affirmations";
 import { QuietScene } from "@/components/Illustrations";
-import { RESEARCH_STATS, getResearchStat } from "@/lib/research-stats";
 
 const PILL_BASE = "px-3 py-2 rounded-full text-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 const PILL_ACTIVE = "bg-primary text-primary-foreground";
@@ -127,7 +126,7 @@ const StoryCard = ({ story, onReport, showAll }: { story: Story; onReport: (id: 
       </div>
       <div className="flex items-center justify-between">
         {isSeed ? (
-          <span className="text-[10px] text-muted-foreground/40 italic">Based on commonly reported experiences</span>
+          <span className="text-[10px] text-muted-foreground/40 italic">Illustrative example, not a real account</span>
         ) : (
           <div className="flex items-center gap-3">
             <button onClick={handleResonate} disabled={resonated}
@@ -136,7 +135,7 @@ const StoryCard = ({ story, onReport, showAll }: { story: Story; onReport: (id: 
               <Heart className={`w-3.5 h-3.5 transition-transform duration-300 ${animating ? "scale-125" : ""} ${resonated ? "fill-current" : ""}`} aria-hidden="true" />
               {resonated ? count > 1 ? `${count} people relate` : "You relate" : "This resonates with me"}
             </button>
-            <span className="text-[10px] text-muted-foreground/40 italic">Shared by someone who reflected here</span>
+            <span className="text-[10px] text-muted-foreground/40 italic">Generated from a contributed reflection</span>
           </div>
         )}
         <AlertDialog>
@@ -157,29 +156,6 @@ const StoryCard = ({ story, onReport, showAll }: { story: Story; onReport: (id: 
           </AlertDialogContent>
         </AlertDialog>
       </div>
-    </div>
-  );
-};
-
-const ResearchStatCard = ({ patternKey }: { patternKey: string | null }) => {
-  const [rotatingIdx, setRotatingIdx] = useState(0);
-  useEffect(() => {
-    if (patternKey) return;
-    const t = setInterval(() => setRotatingIdx((i) => (i + 1) % RESEARCH_STATS.length), 10000);
-    return () => clearInterval(t);
-  }, [patternKey]);
-  const stat = patternKey ? getResearchStat(patternKey) : RESEARCH_STATS[rotatingIdx];
-  if (!stat) return null;
-  return (
-    <div className="rounded-2xl bg-card/80 p-5 space-y-2 shadow-[var(--shadow-card)] transition-opacity duration-500">
-      <div className="flex items-start gap-3">
-        <BookOpen className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="text-sm text-foreground/80 leading-relaxed">{stat.stat}</p>
-      </div>
-      <a href={stat.sourceUrl} target="_blank" rel="noopener noreferrer"
-        className="text-[11px] text-muted-foreground/60 hover:text-muted-foreground transition-colors inline-flex items-center gap-1">
-        {stat.source} <ExternalLink className="w-2.5 h-2.5" aria-hidden="true" />
-      </a>
     </div>
   );
 };
@@ -264,7 +240,7 @@ const Stories = () => {
         <div className="space-y-2">
           <h1 className="text-3xl sm:text-4xl text-foreground tracking-tight">Stories</h1>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            These are reflections from people who chose to share. Some are based on commonly reported experiences. All are anonymous.
+            Some stories are illustrative examples written for this prototype. Others are generated from reflections that people chose to contribute.
           </p>
         </div>
 
@@ -302,7 +278,6 @@ const Stories = () => {
           <label htmlFor="show-all" className="text-xs text-muted-foreground cursor-pointer">Show all stories openly</label>
         </div>
 
-        <ResearchStatCard patternKey={filter} />
 
         {!loading && stories.length === 0 ? (
           <div className="rounded-2xl bg-card p-8 text-center space-y-6 shadow-[var(--shadow-soft)]">

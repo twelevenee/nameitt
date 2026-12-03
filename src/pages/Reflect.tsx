@@ -23,7 +23,6 @@ import { getSessionUserId } from "@/lib/journal-auth";
 import { getRandomAffirmation, getValidationAffirmation, AFFIRMATIONS } from "@/lib/affirmations";
 import { FALLBACK_SCRIPTS } from "@/lib/fallback-scripts";
 import type { Script } from "@/lib/fallback-scripts";
-import { getResearchStat } from "@/lib/research-stats";
 import { findMatchingStories, type MatchedStory } from "@/lib/story-matching";
 import { WarmGlow } from "@/components/Illustrations";
 
@@ -197,7 +196,7 @@ const InlineStoryCard = ({ story, userContext, userFeeling }: { story: MatchedSt
           </Badge>
         )}
         <span className="text-[10px] text-muted-foreground/50 italic">
-          {story.story_type === "seed" ? "Based on commonly reported experiences" : "Shared by someone who reflected here"}
+          {story.story_type === "seed" ? "Illustrative example, not a real account" : "Generated from a contributed reflection"}
         </span>
       </div>
     </div>
@@ -676,32 +675,20 @@ const Reflect = () => {
           {useAI
             ? aiResult!.patterns.map((aiMatch) => {
                 const pattern = getPatternByKey(aiMatch.key);
-                const rs = getResearchStat(aiMatch.key);
                 return (
                   <div key={aiMatch.key} className="space-y-1.5">
                     <PatternCard patternKey={aiMatch.key} title={pattern?.title ?? aiMatch.key}
                       explanation={pattern?.explanation ?? ""} personalizedText={aiMatch.personalizedExplanation}
                       confidence={aiMatch.confidence} examples={pattern?.examples ?? []} actions={pattern?.actions ?? []} />
-                    {rs && (
-                      <p className="text-[11px] text-muted-foreground/60 leading-relaxed pl-1">
-                        Research: {rs.stat} — <a href={rs.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-muted-foreground">{rs.source}</a>
-                      </p>
-                    )}
                   </div>
                 );
               })
             : localMatches.map((match) => {
-                const rs = getResearchStat(match.pattern.key);
                 return (
                   <div key={match.pattern.key} className="space-y-1.5">
                     <PatternCard patternKey={match.pattern.key} title={match.pattern.title}
                       explanation={match.pattern.explanation} personalizedText={match.pattern.whyRelates}
                       confidence={match.confidence} examples={match.pattern.examples} actions={match.pattern.actions} />
-                    {rs && (
-                      <p className="text-[11px] text-muted-foreground/60 leading-relaxed pl-1">
-                        Research: {rs.stat} — <a href={rs.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-muted-foreground">{rs.source}</a>
-                      </p>
-                    )}
                   </div>
                 );
               })}

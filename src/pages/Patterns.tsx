@@ -100,7 +100,7 @@ const Patterns = () => {
   const [loading, setLoading] = useState(true);
   const isMobile = useIsMobile();
 
-  useEffect(() => { document.title = "Anonymous Patterns — Was I Too Sensitive?"; }, []);
+  useEffect(() => { document.title = "Anonymous Patterns — Name It"; }, []);
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -163,7 +163,7 @@ const Patterns = () => {
         </div>
 
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Many people experience subtle forms of discrimination but struggle to name what happened. Research shows these experiences are widespread — seeing the patterns can help you recognize that what you felt was real.
+          Many people experience subtle forms of discrimination but struggle to name what happened. Seeing patterns across reflections may help you put words to what happened.
         </p>
 
         {loading ? (

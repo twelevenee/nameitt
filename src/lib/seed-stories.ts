@@ -11,7 +11,7 @@ export interface SeedStory {
   source_note: string;
 }
 
-const SRC = "Based on commonly reported experiences";
+const SRC = "Illustrative example, not a real account";
 
 export const SEED_STORIES: SeedStory[] = [
   // --- EMOTIONAL INVALIDATION (7) ---

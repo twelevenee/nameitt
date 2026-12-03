@@ -346,7 +346,7 @@ const JournalTimeline = () => {
   const { toast } = useToast();
   const userId = getSessionUserId();
 
-  useEffect(() => { document.title = "My Journal — Was I Too Sensitive?"; }, []);
+  useEffect(() => { document.title = "My Journal — Name It"; }, []);
 
   const fetchData = async () => {
     if (!userId) return;
