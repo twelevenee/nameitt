@@ -27,11 +27,8 @@ const SharedSummary = () => {
     document.title = "Shared Reflection — Was I Too Sensitive?";
     const fetch = async () => {
       if (!id) { setLoading(false); return; }
-      const { data, error } = await supabase
-        .from("shared_summaries")
-        .select("summary_data, expires_at")
-        .eq("id", id)
-        .maybeSingle();
+      const { data: rows, error } = await supabase.rpc("get_shared_summary" as any, { summary_id: id } as any);
+      const data = (rows as any)?.[0];
 
       if (error || !data) {
         setExpired(true);

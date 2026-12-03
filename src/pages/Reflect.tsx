@@ -572,7 +572,7 @@ const Reflect = () => {
         await supabase.from("user_feedback").insert({ experience_id: experienceId, resonated });
       }
       if (contribute === true) {
-        await supabase.from("experiences").update({ contributed: true }).eq("id", experienceId);
+        await supabase.rpc("contribute_experience" as any, { target_id: experienceId } as any);
         const userFeelings = feelings.join(", ").split(", ").filter(Boolean);
         supabase.functions.invoke("generate-story", {
           body: {
@@ -628,11 +628,12 @@ const Reflect = () => {
         contextFeeling: feelings.join(", ") || null, patterns: patternsData,
         validationMessage: aiResult?.validationMessage ?? null,
       };
-      const { data, error } = await supabase.from("shared_summaries").insert({
-        experience_id: experienceId, summary_data: summaryData,
-      } as any).select("id").single();
+      const shareId = crypto.randomUUID();
+      const { error } = await supabase.from("shared_summaries").insert({
+        id: shareId, experience_id: experienceId, summary_data: summaryData,
+      } as any);
       if (error) throw error;
-      setShareLink(`${window.location.origin}/shared/${data.id}`);
+      setShareLink(`${window.location.origin}/shared/${shareId}`);
     } catch {
       toast({ title: "Could not create share link.", variant: "destructive" });
     } finally {

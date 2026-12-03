@@ -2,6 +2,8 @@
 
 > *"It wasn't nothing."*
 
+> **Status: discontinued prototype.** Development stopped midway. This is not a running support service; please do not enter real personal experiences into any deployment of this code. Known limitation: journal access control is incomplete, and the journal screen does not work once the latest database migration is applied.
+
 **Name It** is a privacy-first web application that helps people navigating gender-based harm find language for experiences they struggle to articulate. When someone is told they are overreacting — when something feels wrong but cannot be named — the tool guides them through a structured reflection, identifies the psychological and social patterns at play, and connects them to a community of anonymous shared experiences.
 
 The project sits at the intersection of **human-computer interaction**, **computational social science**, and **trauma-informed design**. It is built not just as a product, but as a research artifact: a system for surfacing, categorizing, and aggregating lived experiences of subtle discrimination at scale.
@@ -46,7 +48,7 @@ The engine also detects **self-doubt language** ("maybe I'm overreacting", "prob
 
 - Raw narrative text is **never persisted**. After analysis, the description field is replaced with a redacted placeholder.
 - No account or email is required anywhere in the application.
-- The private journal is protected by a **passphrase-only authentication** scheme (bcrypt hash stored in the database, no recovery mechanism).
+- The private journal is protected by a **passphrase-only authentication** scheme (an unsalted SHA-256 hash is stored in the database, with no recovery mechanism; this design is not sufficient for real use).
 - Shareable reflection summaries are ephemeral: links expire after 7 days and never include the user's written words.
 
 ### Community Stories and Aggregate Patterns
